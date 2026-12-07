@@ -1,14 +1,69 @@
 <!DOCTYPE html>
 <html>
 <head>
-<meta http-equiv="refresh" content="0; url=https://script.google.com/macros/s/AKfycbx1I0SPEMoYbsRtH4kwPBNL0OM8XXU5ulghmEEnY08Z7HOA3TO-ym99VNrtkWsWpVW-/exec">
-<script>
-window.location.replace("https://script.google.com/macros/s/AKfycbx1I0SPEMoYbsRtH4kwPBNL0OM8XXU5ulghmEEnY08Z7HOA3TO-ym99VNrtkWsWpVW-/exec");
-</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial;background:#eef2ff;padding:10px;margin:0;text-align:center}
+.top{background:#1a73e8;color:white;padding:15px;border-radius:12px;max-width:600px;margin:auto}
+.box{background:white;max-width:600px;margin:10px auto;padding:15px;border-radius:12px;text-align:left}
+input{width:100%;padding:12px;font-size:18px;border:2px solid #1a73e8;border-radius:8px;text-align:center}
+button{width:100%;padding:12px;font-size:18px;background:#1a73e8;color:white;border:none;border-radius:8px;margin-top:8px}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+th,td{border:1px solid #333;padding:8px;text-align:center;font-size:14px}
+th{background:#d9e6ff}
+.rc{border:3px solid #333;padding:15px;background:#fff}
+.rc h2{text-align:center;margin:5px}
+@media print{ .top,.box input,.box button{display:none !important} }
+</style>
 </head>
 <body>
-<h2 style="text-align:center;font-family:Arial">AR Coaching Centre - Result खोल रहे हैं...</h2>
-<p style="text-align:center">कृपया थोड़ा इंतज़ार कीजिए...</p>
-<p style="text-align:center"><a href="https://script.google.[STRIPPED 90 bytes]">अगर नहीं खुले तो यहाँ Click करें</a></p>
+<div class="top"><h1>🏆 AR Coaching Centre 🏆</h1><p>Kheragarh, Agra | Score Card - 2026</p></div>
+<div class="box">
+<input id="roll" placeholder="Roll Number डालें">
+<button onclick="search()">🔍 SEARCH RESULT</button>
+<div id="result"></div>
+</div>
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbx1I0SPEMoYbsRtH4kwPBNL0OM8XXU5ulghmEEnY08Z7HOA3TO-ym99VNrtkWsWpVW-/exec";
+function search(){
+ var r=document.getElementById("roll").value.trim();
+ if(!r){alert("Roll Number डालें");return;}
+ document.getElementById("result").innerHTML="Searching...";
+ fetch(API_URL+"?roll="+encodeURIComponent(r)).then(res=>res.json()).then(show);
+}
+function show(res){
+ if(!res.found){document.getElementById("result").innerHTML="<p style='color:red'><b>Roll Number नहीं मिला</b></p>";return;}
+ var d=res.data;
+ var hindi=Number(d[3])||0, eng=Number(d[4])||0, maths=Number(d[5])||0, gk=Number(d[6])||0;
+ var total=hindi+eng+maths+gk;
+ var perc=(total/400*100).toFixed(1);
+ var grade=perc>=90?"A+":perc>=75?"A":perc>=60?"B":perc>=40?"C":"D";
+ document.getElementById("result").innerHTML=
+ "<div class='rc'>"+
+ "<h2>SCORE CARD</h2><hr>"+
+ "<p><b>Student Name:</b> "+d[1]+" &nbsp; <b>Roll No:</b> "+d[0]+"</p>"+
+ "<p><b>Class / Section:</b> "+d[2]+" &nbsp; <b>School Year:</b> 2026</p>"+
+ "<p><b>Teachers Name:</b> Atesh Sir</p>"+
+ "<table><tr><th>SUBJECTS</th><th>1st Term</th><th>Total</th><th>Grade</th></tr>"+
+ "<tr><td>Hindi</td><td>"+hindi+"</td><td>100</td><td>"+grade+"</td></tr>"+
+ "<tr><td>English</td><td>"+eng+"</td><td>100</td><td>"+grade+"</td></tr>"+
+ "<tr><td>Maths</td><td>"+maths+"</td><td>100</td><td>"+grade+"</td></tr>"+
+ "<tr><td>GK</td><td>"+gk+"</td><td>100</td><td>"+grade+"</td></tr>"+
+ "<tr><td><b>Total</b></td><td><b>"+total+"</b></td><td><b>400</b></td><td><b>"+grade+"</b></td></tr></table>"+
+ "<p><b>Total Percentage:</b> "+perc+"%</p>"+
+ "<p><b>Rank:</b> "+d[7]+" &nbsp; <b>Result:</b> "+d[8]+"</p>"+
+ "<p><b>Terms Based Grade:</b> "+grade+"</p>"+
+ "<p><b>TEACHERS FEEDBACK:</b> बहुत अच्छा प्रयास, और मेहनत कीजिए।</p>"+
+ "<p><b>Total School Days:</b> - &nbsp; <b>Attendance:</b> -</p>"+
+ "<br><p style='text-align:right'><b>____________________<br>Atesh Sir<br>AR Coaching Centre</b></p>"+
+ "<div style='display:flex;gap:10px;margin-top:10px'>"+
+ "<button style='background:#1a73e8' onclick='window.print()'>🖨️ Print Score Card</button>"+
+ "<button style='background:#0f9d58' onclick='window.print()'>📥 Download Score Card</button>"+
+ "</div>"+
+ "<p style='font-size:13px;color:#555;text-align:center'>Download के लिए - Download दबाएँ > Save as PDF चुनें > Download दबाएँ</p>"+
+ "</div>";
+}
+</script>
 </body>
 </html>

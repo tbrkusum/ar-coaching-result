@@ -40,28 +40,27 @@ function search(){
 function show(res){
  if(!res.found){document.getElementById("result").innerHTML="<p style='color:red'><b>Roll Number नहीं मिला</b></p>";return;}
  var d=res.data;
- var hindi=Number(d[3])||0, eng=Number(d[4])||0, maths=Number(d[5])||0, gk=Number(d[6])||0;
- var total=hindi+eng+maths+gk;
- var perc=(total/400*100).toFixed(1);
- var grade=perc>=90?"A+":perc>=75?"A":perc>=60?"B":perc>=40?"C":"D";
- var qr="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=https://ar-coaching-result.vercel.app/?roll="+d[0];
+ var subs=[["Hindi",d[3]],["English",d[4]],["Maths",d[5]],["GK",d[6]]];
+ var rows=""; var total=0;
+ for(var i=0;i<subs.length;i++){
+   var v=String(subs[i][1]);
+   if(v=="No Exam"||v==""){continue;}
+   var n=Number(subs[i][1]);
+   if(isNaN(n)){continue;}
+   total+=n;
+   rows+="<tr><td>"+subs[i][0]+"</td><td>"+n+"</td></tr>";
+ }
+ var link="https://ar-coaching-result.vercel.app/?roll="+d[0];
+ var qr="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data="+encodeURIComponent(link);
  document.getElementById("result").innerHTML=
  "<div class='rc'>"+
  "<h2>SCORE CARD</h2><hr>"+
  "<p><b>Student Name:</b> "+d[1]+" &nbsp; <b>Roll No:</b> "+d[0]+"</p>"+
- "<p><b>Class / Section:</b> "+d[2]+" &nbsp; <b>School Year:</b> 2026</p>"+
+ "<p><b>Class / Section:</b> "+(d[2]||"-")+" &nbsp; <b>School Year:</b> 2026</p>"+
  "<p><b>Teachers Name:</b> Atesh Sir</p>"+
- "<table><tr><th>SUBJECTS</th><th>1st Term</th><th>Total</th><th>Grade</th></tr>"+
- "<tr><td>Hindi</td><td>"+hindi+"</td><td>100</td><td>"+grade+"</td></tr>"+
- "<tr><td>English</td><td>"+eng+"</td><td>100</td><td>"+grade+"</td></tr>"+
- "<tr><td>Maths</td><td>"+maths+"</td><td>100</td><td>"+grade+"</td></tr>"+
- "<tr><td>GK</td><td>"+gk+"</td><td>100</td><td>"+grade+"</td></tr>"+
- "<tr><td><b>Total</b></td><td><b>"+total+"</b></td><td><b>400</b></td><td><b>"+grade+"</b></td></tr></table>"+
- "<p><b>Total Percentage:</b> "+perc+"%</p>"+
+ "<table><tr><th>SUBJECTS</th><th>Marks Obtained</th></tr>"+rows+"<tr><td><b>Total Obtained</b></td><td><b>"+total+"</b></td></tr></table>"+
  "<p><b>Rank:</b> "+d[7]+" &nbsp; <b>Result:</b> "+d[8]+"</p>"+
- "<p><b>Terms Based Grade:</b> "+grade+"</p>"+
  "<p><b>TEACHERS FEEDBACK:</b> बहुत अच्छा प्रयास, और मेहनत कीजिए।</p>"+
- "<p><b>Total School Days:</b> - &nbsp; <b>Attendance:</b> -</p>"+
  "<br><p style='text-align:right'><b>____________________<br>Atesh Sir<br>AR Coaching Centre</b></p>"+
  "<div style='display:flex;gap:10px;margin-top:10px'>"+
  "<button style='background:#1a73e8' onclick='window.print()'>🖨️ Print Score Card</button>"+
@@ -74,10 +73,10 @@ function show(res){
  "<p style='margin:0'>OF APPRECIATION</p>"+
  "<p>This Certificate Is Proudly Presented To</p>"+
  "<h2 style='font-family:cursive;font-size:32px;margin:5px'>"+d[1]+"</h2>"+
- "<p>For Excellent Performance In Class "+d[2]+",</p>"+
- "<p>Marks Obtained "+total+" / 400</p>"+
- "<p>Total Percentage: "+perc+"% &nbsp; | &nbsp; Rank: "+d[7]+"</p>"+
- "<img src='"+qr+"' style='width:120px;height:120px;margin:10px'><p style='font-size:12px'>Scan QR - Direct Result खुलेगा</p>"+
+ "<p>For Excellent Performance In Class "+(d[2]||"-")+",</p>"+
+ "<p>Marks Obtained "+total+" / 60</p>"+
+ "<p>Rank: "+d[7]+"</p>"+
+ "<img src='"+qr+"' style='width:150px;height:150px;margin:10px'><p style='font-size:12px'>Scan QR - Direct Result खुलेगा</p>"+
  "<br><p>Date: 07/12/2026 &nbsp; &nbsp; <b>Atesh Sir<br>AR Coaching Centre</b></p>"+
  "<button style='background:#b8860b' onclick='window.print()'>🏆 Print Certificate</button>"+
  "</div>"+

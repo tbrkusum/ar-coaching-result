@@ -26,6 +26,11 @@ th{background:#d9e6ff}
 </div>
 <script>
 const API_URL = "https://script.google.com/macros/s/AKfycbx1I0SPEMoYbsRtH4kwPBNL0OM8XXU5ulghmEEnY08Z7HOA3TO-ym99VNrtkWsWpVW-/exec";
+window.onload = function(){
+  var p = new URLSearchParams(window.location.search);
+  var r = p.get("roll");
+  if(r){ document.getElementById("roll").value = r; search(); }
+};
 function search(){
  var r=document.getElementById("roll").value.trim();
  if(!r){alert("Roll Number डालें");return;}
@@ -39,6 +44,8 @@ function show(res){
  var total=hindi+eng+maths+gk;
  var perc=(total/400*100).toFixed(1);
  var grade=perc>=90?"A+":perc>=75?"A":perc>=60?"B":perc>=40?"C":"D";
+ var link="https://ar-coaching-result.vercel.app/?roll="+d[0];
+ var qr="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data="+encodeURIComponent(link);
  document.getElementById("result").innerHTML=
  "<div class='rc'>"+
  "<h2>SCORE CARD</h2><hr>"+
@@ -61,7 +68,20 @@ function show(res){
  "<button style='background:#1a73e8' onclick='window.print()'>🖨️ Print Score Card</button>"+
  "<button style='background:#0f9d58' onclick='window.print()'>📥 Download Score Card</button>"+
  "</div>"+
- "<p style='font-size:13px;color:#555;text-align:center'>Download के लिए - Download दबाएँ > Save as PDF चुनें > Download दबाएँ</p>"+
+ "<div style='border:4px double #b8860b;padding:20px;margin-top:20px;text-align:center;background:#fffdf0'>"+
+ "<p style='font-size:11px'>AR COACHING CENTRE, KHERAGARH, AGRA &nbsp; Roll No: "+d[0]+"</p>"+
+ "<p style='color:#1a73e8'>⭐ Best Award ⭐</p>"+
+ "<h2 style='color:#b8860b;margin:0;font-size:32px'>Certificate</h2>"+
+ "<p style='margin:0'>OF APPRECIATION</p>"+
+ "<p>This Certificate Is Proudly Presented To</p>"+
+ "<h2 style='font-family:cursive;font-size:32px;margin:5px'>"+d[1]+"</h2>"+
+ "<p>For Excellent Performance In Class "+d[2]+",</p>"+
+ "<p>Marks Obtained "+total+" / 400</p>"+
+ "<p>Total Percentage: "+perc+"% &nbsp; | &nbsp; Rank: "+d[7]+"</p>"+
+ "<img src='"+qr+"' style='width:150px;height:150px;margin:10px'><p style='font-size:12px'>Scan QR - Direct Result खुलेगा</p>"+
+ "<br><p>Date: 07/12/2026 &nbsp; &nbsp; <b>Atesh Sir<br>AR Coaching Centre</b></p>"+
+ "<button style='background:#b8860b' onclick='window.print()'>🏆 Print Certificate</button>"+
+ "</div>"+
  "</div>";
 }
 </script>

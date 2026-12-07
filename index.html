@@ -1,103 +1,88 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AR Coaching Centre - Result</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-  body{font-family:Arial,sans-serif;background:#fff7e6;margin:0;padding:15px;text-align:center}
-  .box{background:white;max-width:450px;margin:auto;padding:20px;border-radius:15px;box-shadow:0 0 15px #ccc}
-  h1{color:#b30000;margin:5px}
-  h3{margin:5px;color:#333}
-  input{width:90%;padding:13px;font-size:18px;border:2px solid #ff9900;border-radius:10px;text-align:center;outline:none}
-  input::placeholder{color:#999;font-size:17px}
-  button{background:#ff6600;color:white;border:none;padding:13px 25px;font-size:18px;border-radius:10px;margin-top:12px;cursor:pointer;width:92%}
-  #result{display:none;margin-top:20px;text-align:left;background:#f0fff0;padding:15px;border-radius:12px;border:2px solid green}
-  table{width:100%;border-collapse:collapse}
-  td,th{border:1px solid #ccc;padding:8px}
-  .pass{background:green;color:white;padding:8px;text-align:center;border-radius:8px;font-size:20px;font-weight:bold}
+*{box-sizing:border-box}
+body{font-family:Arial;background:#eef2ff;padding:10px;margin:0;text-align:center}
+.top{background:#1a73e8;color:white;padding:15px;border-radius:12px;max-width:600px;margin:auto}
+.box{background:white;max-width:600px;margin:10px auto;padding:15px;border-radius:12px;text-align:left}
+input{width:100%;padding:12px;font-size:18px;border:2px solid #1a73e8;border-radius:8px;text-align:center}
+button{width:100%;padding:12px;font-size:18px;background:#1a73e8;color:white;border:none;border-radius:8px;margin-top:8px}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+th,td{border:1px solid #333;padding:8px;text-align:center;font-size:14px}
+th{background:#d9e6ff}
+.rc{border:3px solid #333;padding:15px;background:#fff}
+.rc h2{text-align:center;margin:5px}
+@media print{ .top,.box input,.box button{display:none !important} }
 </style>
 </head>
 <body>
-
+<div class="top"><h1>🏆 AR Coaching Centre 🏆</h1><p>Kheragarh, Agra | Score Card - 2026</p></div>
 <div class="box">
-  <h1>🏆 AR Coaching Centre 🏆</h1>
-  <h3>Kheragarh, Agra | Score Card - 2026</h3>
-  <hr>
-
-  <!-- SEARCH BOX -->
-  <input type="text" id="rollInput" placeholder="Enter Roll Number">
-  <br>
-  <button onclick="checkResult()">SEARCH RESULT</button>
-
-  <!-- RESULT CARD -->
-  <div id="result"></div>
-  <p id="error" style="color:red;display:none">Roll Number Nahi Mila, Sahi Roll Number Dalein</p>
+<input id="roll" placeholder="Roll Number डालें">
+<button onclick="search()">🔍 SEARCH RESULT</button>
+<div id="result"></div>
 </div>
-
 <script>
-// SAMPLE DATA - Yaha Apne Bachho Ka Data Dalein
-let students = {
-  "8980": {name:"Atesh Parmar", class:"10th", hindi:78, english:82, maths:90, science:85, sst:80},
-  "8981": {name:"Priya Sharma", class:"10th", hindi:85, english:88, maths:92, science:90, sst:85},
-  "8982": {name:"Rahul Verma", class:"10th", hindi:70, english:75, maths:80, science:72, sst:78}
-};
-
-function checkResult(rollFromLink){
-  // 1. Agar Link se aaya hai to wahi use karo, warna Box se lo
-  let raw = rollFromLink || document.getElementById("rollInput").value;
-
-  // 2. 008980 ka 00 hata do -> 8980 bana do
-  let roll = String(raw).trim().replace(/^0+/, "");
-
-  let s = students[roll];
-  let resultDiv = document.getElementById("result");
-  let error = document.getElementById("error");
-
-  if(s){
-    let total = s.hindi + s.english + s.maths + s.science + s.sst;
-    let per = (total/500*100).toFixed(1);
-    error.style.display = "none";
-    resultDiv.style.display = "block";
-    resultDiv.innerHTML = `
-      <div class="pass">✅ PASS - 1st Division</div>
-      <h2 style="text-align:center">${s.name}</h2>
-      <p><b>Roll No:</b> ${roll} &nbsp; | &nbsp; <b>Class:</b> ${s.class}</p>
-      <table>
-        <tr><th>Subject</th><th>Marks</th></tr>
-        <tr><td>Hindi</td><td>${s.hindi}</td></tr>
-        <tr><td>English</td><td>${s.english}</td></tr>
-        <tr><td>Maths</td><td>${s.maths}</td></tr>
-        <tr><td>Science</td><td>${s.science}</td></tr>
-        <tr><td>Social Science</td><td>${s.sst}</td></tr>
-        <tr><th>Total</th><th>${total} / 500</th></tr>
-        <tr><th>Percentage</th><th>${per}%</th></tr>
-      </table>
-      <p style="text-align:center"><b>Remark: Very Good! Keep Going</b></p>
-    `;
-  } else {
-    resultDiv.style.display = "none";
-    error.style.display = "block";
-  }
-}
-
-// LINK WALA LOGIC - SABSE IMPORTANT
+const API_URL = "https://script.google.com/macros/s/AKfycbx1I0SPEMoYbsRtH4kwPBNL0OM8XXU5ulghmEEnY08Z7HOA3TO-ym99VNrtkWsWpVW-/exec";
 window.onload = function(){
-  let input = document.getElementById("rollInput");
-
-  // Box hamesha khali rakho, sirf likha hua dikhao
-  input.value = "";
-  input.placeholder = "Enter Roll Number";
-
-  // Link se roll uthao, par Box me MAT dalo
-  let urlRoll = new URLSearchParams(window.location.search).get("roll");
-  if(urlRoll){
-    checkResult(urlRoll);
-    // Upar se ?roll=008980 hata do
-    window.history.replaceState({}, "", "/");
-  }
+  var p = new URLSearchParams(window.location.search);
+  var r = p.get("roll");
+  if(r){ document.getElementById("roll").value = r; search(); }
 };
+function search(){
+ var r=document.getElementById("roll").value.trim();
+ if(!r){alert("Roll Number डालें");return;}
+ document.getElementById("result").innerHTML="Searching...";
+ fetch(API_URL+"?roll="+encodeURIComponent(r)).then(res=>res.json()).then(show);
+}
+function show(res){
+ if(!res.found){document.getElementById("result").innerHTML="<p style='color:red'><b>Roll Number नहीं मिला</b></p>";return;}
+ var d=res.data;
+ var hindi=Number(d[3])||0, eng=Number(d[4])||0, maths=Number(d[5])||0, gk=Number(d[6])||0;
+ var total=hindi+eng+maths+gk;
+ var perc=(total/400*100).toFixed(1);
+ var grade=perc>=90?"A+":perc>=75?"A":perc>=60?"B":perc>=40?"C":"D";
+ var qr="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=https://ar-coaching-result.vercel.app/?roll="+d[0];
+ document.getElementById("result").innerHTML=
+ "<div class='rc'>"+
+ "<h2>SCORE CARD</h2><hr>"+
+ "<p><b>Student Name:</b> "+d[1]+" &nbsp; <b>Roll No:</b> "+d[0]+"</p>"+
+ "<p><b>Class / Section:</b> "+d[2]+" &nbsp; <b>School Year:</b> 2026</p>"+
+ "<p><b>Teachers Name:</b> Atesh Sir</p>"+
+ "<table><tr><th>SUBJECTS</th><th>1st Term</th><th>Total</th><th>Grade</th></tr>"+
+ "<tr><td>Hindi</td><td>"+hindi+"</td><td>100</td><td>"+grade+"</td></tr>"+
+ "<tr><td>English</td><td>"+eng+"</td><td>100</td><td>"+grade+"</td></tr>"+
+ "<tr><td>Maths</td><td>"+maths+"</td><td>100</td><td>"+grade+"</td></tr>"+
+ "<tr><td>GK</td><td>"+gk+"</td><td>100</td><td>"+grade+"</td></tr>"+
+ "<tr><td><b>Total</b></td><td><b>"+total+"</b></td><td><b>400</b></td><td><b>"+grade+"</b></td></tr></table>"+
+ "<p><b>Total Percentage:</b> "+perc+"%</p>"+
+ "<p><b>Rank:</b> "+d[7]+" &nbsp; <b>Result:</b> "+d[8]+"</p>"+
+ "<p><b>Terms Based Grade:</b> "+grade+"</p>"+
+ "<p><b>TEACHERS FEEDBACK:</b> बहुत अच्छा प्रयास, और मेहनत कीजिए।</p>"+
+ "<p><b>Total School Days:</b> - &nbsp; <b>Attendance:</b> -</p>"+
+ "<br><p style='text-align:right'><b>____________________<br>Atesh Sir<br>AR Coaching Centre</b></p>"+
+ "<div style='display:flex;gap:10px;margin-top:10px'>"+
+ "<button style='background:#1a73e8' onclick='window.print()'>🖨️ Print Score Card</button>"+
+ "<button style='background:#0f9d58' onclick='window.print()'>📥 Download Score Card</button>"+
+ "</div>"+
+ "<div style='border:4px double #b8860b;padding:20px;margin-top:20px;text-align:center;background:#fffdf0'>"+
+ "<p style='font-size:11px'>AR COACHING CENTRE, KHERAGARH, AGRA &nbsp; Roll No: "+d[0]+"</p>"+
+ "<p style='color:#1a73e8'>⭐ Best Award ⭐</p>"+
+ "<h2 style='color:#b8860b;margin:0;font-size:32px'>Certificate</h2>"+
+ "<p style='margin:0'>OF APPRECIATION</p>"+
+ "<p>This Certificate Is Proudly Presented To</p>"+
+ "<h2 style='font-family:cursive;font-size:32px;margin:5px'>"+d[1]+"</h2>"+
+ "<p>For Excellent Performance In Class "+d[2]+",</p>"+
+ "<p>Marks Obtained "+total+" / 400</p>"+
+ "<p>Total Percentage: "+perc+"% &nbsp; | &nbsp; Rank: "+d[7]+"</p>"+
+ "<img src='"+qr+"' style='width:120px;height:120px;margin:10px'><p style='font-size:12px'>Scan QR - Direct Result खुलेगा</p>"+
+ "<br><p>Date: 07/12/2026 &nbsp; &nbsp; <b>Atesh Sir<br>AR Coaching Centre</b></p>"+
+ "<button style='background:#b8860b' onclick='window.print()'>🏆 Print Certificate</button>"+
+ "</div>"+
+ "</div>";
+}
 </script>
-
 </body>
 </html>
